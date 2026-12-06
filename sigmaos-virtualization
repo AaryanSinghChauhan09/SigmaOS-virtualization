@@ -12,7 +12,13 @@
 #   sigmaos-virtualization disk resize PATH +SIZE
 #   sigmaos-virtualization snapshots NAME   List domain snapshots
 #   sigmaos-virtualization snapshots NAME restore ID|delete ID
+#   sigmaos-virtualization pools            List storage pools
+#   sigmaos-virtualization vols POOL        List volumes in a pool
+#   sigmaos-virtualization kvm              Check /dev/kvm availability
 #   -h, --help                              Show this help
+#
+# Destructive ops (destroy, undefine, snapshot delete/restore) require
+# --yes as the last argument or SIGMAOS_ASSUME_YES=1.
 #
 # Exit code: 0 ok, 1 usage error, 2 libvirt/qemu-img missing.
 
@@ -44,12 +50,24 @@ need_virsh() { have "$VIRSH" || { echo "$PROG: virsh not found (libvirt-client r
 need_qemuimg() { have "$QEMUIMG" || { echo "$PROG: qemu-img not found" >&2; return 2; }; }
 need_name() { [[ -n "${1:-}" ]] || { echo "Usage: $PROG $2 NAME" >&2; return 1; }; }
 
+need_confirm() { # $1=description of destructive op; scans remaining args for --yes
+    local desc="$1"; shift || true
+    if [[ "${SIGMAOS_ASSUME_YES:-0}" == "1" ]]; then return 0; fi
+    local a
+    for a in "$@"; do [[ "$a" == "--yes" || "$a" == "-y" ]] && return 0; done
+    echo "$PROG: refusing $desc without --yes (or SIGMAOS_ASSUME_YES=1)" >&2
+    return 1
+}
+
 cmd_list() { need_virsh || return 2; "$VIRSH" list --all; }
 cmd_info() { need_name "${1:-}" info || return 1; need_virsh || return 2; "$VIRSH" dominfo "$1"; }
 
-cmd_domain_action() { # $1=action $2=name
-    local action="$1" name="$2"
+cmd_domain_action() { # $1=action $2=name [rest...]
+    local action="$1" name="$2"; shift 2 || true
     need_name "$name" "$action" || return 1
+    case "$action" in
+        destroy|undefine) need_confirm "$action $name" "$@" || return 1 ;;
+    esac
     need_virsh || return 2
     # 'stop' maps to virsh's graceful 'shutdown'.
     [[ "$action" == "stop" ]] && action="shutdown"
@@ -74,7 +92,8 @@ cmd_disk() {
             local path="${1:-}" delta="${2:-}"
             [[ -z "$path" || -z "$delta" ]] && { echo "Usage: $PROG disk resize PATH +SIZE" >&2; return 1; }
             [[ "$delta" =~ ^\+[0-9]+[kKmMgG]?$ ]] || { echo "$PROG: delta must look like +10G" >&2; return 1; }
-            "$QEMUIMG" resize "$path" "$delta" ;;
+            "$QEMUIMG" resize "$path" "$delta" && \
+                echo "$PROG: note — resize the guest filesystem inside the VM too (growpart + resize2fs/btrfs filesystem resize)" ;;
         info)
             need_qemuimg || return 2
             [[ -z "${1:-}" ]] && { echo "Usage: $PROG disk info PATH" >&2; return 1; }
@@ -91,18 +110,40 @@ cmd_snapshots() {
         "$VIRSH" snapshot-list "$name"
     else
         case "$1" in
-            restore) [[ -n "${2:-}" ]] && "$VIRSH" snapshot-revert "$name" "$2" ;;
-            delete)  [[ -n "${2:-}" ]] && "$VIRSH" snapshot-delete "$name" "$2" ;;
-            *) echo "Usage: $PROG snapshots NAME [restore ID|delete ID]" >&2; return 1 ;;
+            restore) need_confirm "snapshot revert $name ${2:-}" "${@:3}" || return 1
+                     [[ -n "${2:-}" ]] && "$VIRSH" snapshot-revert "$name" "$2" ;;
+            delete)  need_confirm "snapshot delete $name ${2:-}" "${@:3}" || return 1
+                     [[ -n "${2:-}" ]] && "$VIRSH" snapshot-delete "$name" "$2" ;;
+            *) echo "Usage: $PROG snapshots NAME [restore ID|delete ID] [--yes]" >&2; return 1 ;;
         esac
+    fi
+}
+
+cmd_pools() { need_virsh || return 2; "$VIRSH" pool-list --all; }
+cmd_vols() {
+    local pool="${1:-}"
+    need_name "$pool" vols || return 1
+    need_virsh || return 2
+    "$VIRSH" vol-list "$pool"
+}
+cmd_kvm() {
+    if [[ -c /dev/kvm ]]; then
+        echo "/dev/kvm present ($(ls -l /dev/kvm | awk '{print $1,$3":"$4}'))"
+        grep -m1 -oE 'vmx|svm' /proc/cpuinfo | head -1 | xargs -I{} echo "CPU virt flag: {}"
+    else
+        echo "$PROG: /dev/kvm missing — TCG emulation only (10-50x slower)" >&2
+        return 1
     fi
 }
 
 case "${1:-list}" in
     list|"")   cmd_list ;;
+    pools)     cmd_pools ;;
+    vols)      shift; cmd_vols "$@" ;;
+    kvm)       cmd_kvm ;;
     info)      shift; cmd_info "$@" ;;
     start|stop|shutdown|reboot|destroy|undefine|suspend|resume)
-        act="$1"; shift; cmd_domain_action "$act" "${1:-}" ;;
+        act="$1"; shift; cmd_domain_action "$act" "$@" ;;
     disk)      shift; cmd_disk "$@" ;;
     snapshots) shift; cmd_snapshots "$@" ;;
     -h|--help|help) usage; exit 0 ;;
