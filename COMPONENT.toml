@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-virtualization"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-virtualization"
+license = "GPL-3.0-or-later"
+description = "Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["virtualization"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; stop->shutdown mapping fixed; usage paths verified"
+next_milestone = ""
