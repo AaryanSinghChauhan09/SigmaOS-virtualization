@@ -102,7 +102,7 @@ case "${1:-list}" in
     list|"")   cmd_list ;;
     info)      shift; cmd_info "$@" ;;
     start|stop|shutdown|reboot|destroy|undefine|suspend|resume)
-        act="$1"; shift; cmd_domain_action "$act" "$1" ;;
+        act="$1"; shift; cmd_domain_action "$act" "${1:-}" ;;
     disk)      shift; cmd_disk "$@" ;;
     snapshots) shift; cmd_snapshots "$@" ;;
     -h|--help|help) usage; exit 0 ;;
