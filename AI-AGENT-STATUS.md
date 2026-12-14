@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Shell tool(s): sigmaos-virtualization
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** test: add smoke tests (syntax, help output, unknown-command rejection) (2026-12-14)
+- **Last commit:** ci: run tests/smoke.sh smoke suite (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
