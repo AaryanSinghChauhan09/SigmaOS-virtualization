@@ -1,6 +1,6 @@
 ---
 name: sigmaos-virtualization-maintenance
-description: Maintain SigmaOS-virtualization (sigmaos): Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
+description: "Maintain SigmaOS-virtualization (sigmaos): Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots."
 ---
 
 # SigmaOS-virtualization Maintenance & Parity Skill
