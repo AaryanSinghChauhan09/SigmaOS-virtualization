@@ -59,3 +59,14 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Add CoW snapshot/restore workflows with content-defined chunking and end-to-end integrity scrubbing (btrfs/restic pattern).
 2. Integrate Argon2id key derivation and zeroized key-handling for encrypted storage/backup paths.
 3. Add automated corruption-injection and truncated-write recovery benchmarks in CI.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Test evidence:** bash -n clean; stop->shutdown mapping fixed; usage paths verified
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
