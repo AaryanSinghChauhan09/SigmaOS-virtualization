@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-virtualization
 - **Description:** Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
-- **Implementation:** Shell tool(s): sigmaos-virtualization
+- **Implementation:** shell tool(s): `sigmaos-virtualization`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
