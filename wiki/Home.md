@@ -4,7 +4,7 @@ Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk cr
 
 ## Overview
 
-`SigmaOS-virtualization` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-virtualization` — Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
