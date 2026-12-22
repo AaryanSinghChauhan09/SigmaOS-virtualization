@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 2 shell script(s), ~112 LOC + shell tool(s): `sigmaos-virtualization`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
-- **Working tree:** 2 uncommitted change(s)
+- **Last commit:** docs: normalize provides formatting to generator convention (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
