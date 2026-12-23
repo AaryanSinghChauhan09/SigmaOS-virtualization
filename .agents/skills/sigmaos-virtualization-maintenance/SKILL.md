@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-virtualization` code, tests, manifest
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "sigmavirtualizationmanager", "sigmavirtualization" |
+| **Provides** | "virtualization" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
