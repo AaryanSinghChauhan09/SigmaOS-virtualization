@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
+- **Description:** Libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `sigmaos-virtualization` · Version `0.1.0` · Kind `system_tool` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** Yes

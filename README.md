@@ -1,6 +1,6 @@
 # SigmaOS-virtualization
 
-- **Description:** Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
+- **Description:** Libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
 - **Kind:** system_tool
 - **Language:** Shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-virtualization`

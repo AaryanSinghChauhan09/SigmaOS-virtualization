@@ -9,7 +9,7 @@ version = "0.1.0"
 format = "bash"
 id = "sigmaos-virtualization"
 license = "GPL-3.0-or-later"
-description = "Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots."
+description = "Libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots."
 
 [component.metadata]
 category = "sigmaos"

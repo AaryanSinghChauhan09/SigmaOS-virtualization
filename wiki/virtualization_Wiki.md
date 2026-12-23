@@ -1,6 +1,6 @@
 # SigmaOS-virtualization Component Wiki
 
-Virtualization — libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
+Libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
 
 ## Overview
 
