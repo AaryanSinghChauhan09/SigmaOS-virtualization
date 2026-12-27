@@ -2,7 +2,7 @@
 
 - **Description:** Libvirt/qemu-img wrapper: domain list/info/lifecycle, disk create/resize/info, snapshots.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-virtualization`
 - **Tests:** `tests/` present
 - **Provides:** `virtualization`
