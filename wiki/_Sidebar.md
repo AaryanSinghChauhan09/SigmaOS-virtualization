@@ -1,6 +1,7 @@
 ## SigmaOS-virtualization
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-virtualization — Development Plan
 - [virtualization_Wiki](virtualization_Wiki.md) — SigmaOS-virtualization Component Wiki
 
 ## Fleet
